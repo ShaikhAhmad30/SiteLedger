@@ -23,9 +23,14 @@ public class WorkerController {
         return service.createWorker(request);
     }
 
-    @GetMapping("/sites/{siteId}/workers")
-    public List<WorkerResponse> findBySite(@PathVariable("siteId") Long siteId){
-        return service.findBySite(siteId);
+    @GetMapping("/workers")
+    public List<WorkerResponse> findAll(){
+        return service.findAll();
     }
 
+    @PutMapping("/workers/{id}")
+    public WorkerResponse updateWorker(@PathVariable("id") Long id,
+                                       @Valid @RequestBody WorkerRequest request){
+        return service.updateWorker(id, request);
+    }
 }

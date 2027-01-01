@@ -9,7 +9,6 @@ import java.math.BigDecimal;
 public record WorkerRequest(
         @NotBlank String name,
         String phone,
-        @NotNull @Positive BigDecimal dailyWage,
-        @NotNull Long siteId
+        @NotNull @Positive BigDecimal dailyWage
         ) {
 }

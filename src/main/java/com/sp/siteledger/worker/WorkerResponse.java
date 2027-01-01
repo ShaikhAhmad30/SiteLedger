@@ -7,15 +7,13 @@ public record WorkerResponse(
         String name,
         String phone,
         BigDecimal dailyWage,
-        boolean active,
-        Long siteId
+        boolean active
 ) {
     public static  WorkerResponse from(Worker w){
         return new WorkerResponse(w.getId(),
                 w.getName(),
                 w.getPhone(),
                 w.getDailyWage(),
-                w.isActive(),
-                w.getSite().getId());
+                w.isActive());
     }
 }

@@ -6,5 +6,4 @@ import java.util.List;
 
 public interface WorkerRepository extends JpaRepository<Worker, Long> {
 
-    List<Worker> findBySiteId(Long siteId);
 }

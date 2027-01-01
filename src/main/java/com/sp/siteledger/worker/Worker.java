@@ -1,8 +1,6 @@
 package com.sp.siteledger.worker;
 
-import com.sp.siteledger.site.Site;
 import jakarta.persistence.*;
-
 import java.math.BigDecimal;
 
 @Entity
@@ -23,9 +21,6 @@ public class Worker {
     @Column(nullable = false)
     private boolean active;
 
-    @ManyToOne(fetch = FetchType.LAZY, optional = false)
-    @JoinColumn(name = "site_id", nullable = false)
-    private Site site;
 
 
     public Long getId() {return id;}
@@ -43,6 +38,4 @@ public class Worker {
     public boolean isActive() {return active;}
     public void setActive(boolean active) {this.active = active;}
 
-    public Site getSite() {return site;}
-    public void setSite(Site site) {this.site = site;}
 }

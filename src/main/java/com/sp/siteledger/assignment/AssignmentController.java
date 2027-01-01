@@ -11,7 +11,6 @@ import java.util.List;
 public class AssignmentController {
 
     private  final AssignmentService service;
-
     public AssignmentController(AssignmentService service) {
         this.service = service;
     }
