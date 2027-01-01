@@ -10,4 +10,5 @@ public interface AssignmentRepository extends JpaRepository<Assignment, Long> {
 
     Optional<Assignment> findByWorkerIdAndWorkDate(Long workerId, LocalDate workDate);
     List<Assignment> findBySiteIdAndWorkDate(Long siteId, LocalDate workDate);
+    List<Assignment> findByWorkerIdAndWorkDateBetween(Long workerId, LocalDate from, LocalDate to);
 }

@@ -41,6 +41,9 @@ public class AssignmentService {
 
             Assignment a = repository.findByWorkerIdAndWorkDate(workerId, date).
                     orElseGet(Assignment::new);
+            if(a.getStatus() != null && !a.getSite().getId().equals(siteId)){
+                throw  new ResponseStatusException(HttpStatus.CONFLICT, "Attendance already marked at another site");
+            }
             a.setWorker(worker);
             a.setSite(site);
             a.setWorkDate(date);
